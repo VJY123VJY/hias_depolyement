@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+  controller:
+    build: ./backend
+    container_name: hias-controller
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/data:/app/data
+      - ./backend/logs_data:/app/logs_data
+    environment:
+      - LOGS_SERVICE_URL=http://truth-layer:8001/events
+    command: python app/main.py
+
+  truth-layer:
+    build: ./backend
+    container_name: hias-truth-layer
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./backend/logs_data:/app/logs_data
+    command: python logs/main.py
